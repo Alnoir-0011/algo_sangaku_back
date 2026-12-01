@@ -12,13 +12,13 @@ module Api
 
         if user
           set_token!(user)
-          render json: UserSerializer.new(user).serializable_hash.to_json, status: :ok
+          render json: UserSerializer.new(user, meta: { new_user: false }).serializable_hash.to_json, status: :ok
         else
           user = ::User.new(provider: "google", uid: payload["sub"], email: payload["email"], name: payload["name"])
 
           if user.save
             set_token!(user)
-            render json: UserSerializer.new(user).serializable_hash.to_json, status: :ok
+            render json: UserSerializer.new(user, meta: { new_user: true }).serializable_hash.to_json, status: :ok
           else
             render_400(nil, user.errors.full_messages)
           end

@@ -55,6 +55,12 @@ RSpec.describe "Api::V1::Authenticates", type: :request do
         expect(header_token).not_to eq(api_key.access_token)
         expect(ApiKey.digest(header_token)).to eq(api_key.access_token)
       end
+
+      it 'returns meta.new_user as true at the top level of the response', openapi: { example_mode: { response: :multiple } } do
+        http_request
+
+        expect(body["meta"]["new_user"]).to be true
+      end
     end
 
     context 'user alredy created' do
@@ -74,6 +80,12 @@ RSpec.describe "Api::V1::Authenticates", type: :request do
         expect { http_request }.to change(User, :count).by(0)
         expect(response).to have_http_status(:ok)
         expect(response.headers.keys).to include 'accesstoken'
+      end
+
+      it 'returns meta.new_user as false at the top level of the response', openapi: { example_mode: { response: :multiple } } do
+        http_request
+
+        expect(body["meta"]["new_user"]).to be false
       end
     end
 
