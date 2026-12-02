@@ -42,7 +42,7 @@ paths:
               token: dummy_idtoken
       responses:
         '200':
-          description: user does not create
+          description: returns meta.new_user as false at the top level of the response
           content:
             application/json:
               schema:
@@ -80,19 +80,78 @@ paths:
                     - id
                     - type
                     - attributes
+                  meta:
+                    type: object
+                    properties:
+                      new_user:
+                        type: boolean
+                    required:
+                    - new_user
                 required:
                 - data
-              example:
-                data:
-                  id: '32940'
-                  type: user
-                  attributes:
-                    provider: google
-                    uid: 18100997-6ed2-40d0-a67b-ab96cc2aaaef
-                    name: test user
-                    email: user_199@example.com
-                    nickname: test nickname
-                    role: general
+              examples:
+                issues_a_raw_token_in_the_accesstoken_header,_not_the_stored_digest:
+                  summary: issues a raw token in the AccessToken header, not the stored
+                    digest
+                  value:
+                    data:
+                      id: '36039'
+                      type: user
+                      attributes:
+                        provider: google
+                        uid: 83dacaae-d814-46af-81d3-3a5181b5931a
+                        name: test user
+                        email: user_2@example.com
+                        nickname: test user
+                        role: general
+                    meta:
+                      new_user: true
+                returns_meta.new_user_as_false_at_the_top_level_of_the_response:
+                  summary: returns meta.new_user as false at the top level of the
+                    response
+                  value:
+                    data:
+                      id: '36042'
+                      type: user
+                      attributes:
+                        provider: google
+                        uid: 06661043-1af6-4da5-962b-380f93ef7112
+                        name: test user
+                        email: user_5@example.com
+                        nickname: test nickname
+                        role: general
+                    meta:
+                      new_user: false
+                returns_meta.new_user_as_true_at_the_top_level_of_the_response:
+                  summary: returns meta.new_user as true at the top level of the response
+                  value:
+                    data:
+                      id: '36040'
+                      type: user
+                      attributes:
+                        provider: google
+                        uid: f3e93c63-2220-43ef-ab2f-4fdc7e3cf18b
+                        name: test user
+                        email: user_3@example.com
+                        nickname: test user
+                        role: general
+                    meta:
+                      new_user: true
+                user_does_not_create:
+                  summary: user does not create
+                  value:
+                    data:
+                      id: '36041'
+                      type: user
+                      attributes:
+                        provider: google
+                        uid: 3fa5b6e4-c6c3-469b-9550-216ea6d17040
+                        name: test user
+                        email: user_4@example.com
+                        nickname: test nickname
+                        role: general
+                    meta:
+                      new_user: false
         '400':
           description: returns 400 bad request
           content:
