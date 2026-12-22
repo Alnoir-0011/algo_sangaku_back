@@ -156,7 +156,7 @@ GEM
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (3.2.0)
+    json (3.3.2)
     jsonapi-serializer (2.2.0)
       activesupport (>= 4.2)
     jwt (3.4.0)
@@ -226,7 +226,7 @@ GEM
       racc (~> 1.4)
     os (1.1.4)
     ostruct (0.6.1)
-    pagy (43.8.9)
+    pagy (43.8.10)
       json
       uri
       yaml
@@ -414,7 +414,7 @@ GEM
     unicode-display_width (3.1.4)
       unicode-emoji (~> 4.0, >= 4.0.4)
     unicode-emoji (4.0.4)
-    uri (1.1.2)
+    uri (1.1.4)
     useragent (0.16.11)
     webmock (4.4.0)
       addressable (>= 2.8.0)
