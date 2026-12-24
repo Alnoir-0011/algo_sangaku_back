@@ -156,7 +156,7 @@ GEM
       prism (>= 1.3.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (3.3.1)
+    json (3.3.2)
     jsonapi-serializer (2.2.0)
       activesupport (>= 4.2)
     jwt (3.5.0)
@@ -226,7 +226,7 @@ GEM
       racc (~> 1.4)
     os (1.1.4)
     ostruct (0.6.1)
-    pagy (43.8.9)
+    pagy (43.8.11)
       json
       uri
       yaml
